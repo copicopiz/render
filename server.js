@@ -1,5 +1,5 @@
 // server.js - Servidor para recibir telemetría del sistema
-// LABORATORIO ACADÉMICO - No usar en producción
+// LABORATORIO ACADÉMICO 
 
 const express = require('express');
 const { MongoClient } = require('mongodb');
@@ -8,10 +8,7 @@ const app = express();
 app.use(express.json({ limit: '10mb' }));
 
 // ============================================================
-// CONFIGURACIÓN - REEMPLAZA CON TU CADENA DE ATLAS
-// ============================================================
-// La cadena que te dio Atlas es:
-// mongodb+srv://lab_user:3EA788B0@cluster0.dvfwssp.mongodb.net/?appName=Cluster0
+// CONFIGURACIÓN - REEMPLAZA CON CADENA DE ATLAS
 // ============================================================
 
 // server.js - CONEXIÓN ESTÁNDAR (no SRV)
@@ -50,7 +47,6 @@ app.post('/collect', async (req, res) => {
     try {
         const telemetryData = req.body;
         
-        // Añadir metadata automática
         const enrichedData = {
             ...telemetryData,
             receivedAt: new Date(),
@@ -58,7 +54,6 @@ app.post('/collect', async (req, res) => {
             userAgent: req.headers['user-agent'] || "unknown"
         };
         
-        // Insertar en MongoDB
         const result = await collection.insertOne(enrichedData);
         
         console.log(`📥 Dato recibido - ID: ${result.insertedId}`);
